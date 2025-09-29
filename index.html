@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegant To-Do List</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1>My Tasks ✨</h1>
+                <button id="theme-toggle-btn" class="icon-btn"><i class="fas fa-moon"></i></button>
+            </div>
+            <div class="controls">
+                <input type="text" id="search-box" placeholder="Cari tugas...">
+                <button id="add-task-btn"><i class="fas fa-plus"></i> Tambah Tugas</button>
+            </div>
+            <div class="filters">
+                <select id="filter-status">
+                    <option value="all">Semua Status</option>
+                    <option value="incomplete">Belum Selesai</option>
+                    <option value="completed">Selesai</option>
+                </select>
+                <select id="filter-priority">
+                    <option value="all">Semua Prioritas</option>
+                    <option value="Tinggi">Tinggi</option>
+                    <option value="Sedang">Sedang</option>
+                    <option value="Rendah">Rendah</option>
+                </select>
+                <button id="delete-completed-btn"><i class="fas fa-trash-alt"></i> Hapus Selesai</button>
+            </div>
+        </header>
+        <main id="task-list-container"></main>
+    </div>
+
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modal-title">Tambah Tugas Baru</h2>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-group">
+                    <label for="task-name">Nama Tugas</label>
+                    <input type="text" id="task-name" placeholder="Contoh: Belajar CSS Animasi" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-desc">Deskripsi</label>
+                    <textarea id="task-desc" placeholder="Deskripsi tambahan (opsional)"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-category">Kategori</label>
+                    <input type="text" id="task-category" placeholder="Contoh: Belajar, Pekerjaan">
+                </div>
+                <div class="form-group-inline">
+                    <div class="form-group">
+                        <label for="task-due-date">Deadline</label>
+                        <input type="date" id="task-due-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-priority">Prioritas</label>
+                        <select id="task-priority">
+                            <option value="Rendah">Rendah</option>
+                            <option value="Sedang" selected>Sedang</option>
+                            <option value="Tinggi">Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" id="form-submit-btn">Simpan Tugas</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

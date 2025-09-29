@@ -1,0 +1,306 @@
+/* --- 1. Variables & Global Setup --- */
+:root {
+    --font-primary: 'Poppins', sans-serif;
+    
+    /* Light Theme */
+    --bg-light: #f8f9fa;
+    --card-bg-light: #ffffff;
+    --text-light: #212529;
+    --text-muted-light: #6c757d;
+    --border-light: #dee2e6;
+    
+    /* Dark Theme */
+    --bg-dark: #121212;
+    --card-bg-dark: #1e1e1e;
+    --text-dark: #e0e0e0;
+    --text-muted-dark: #888;
+    --border-dark: #333;
+
+    /* Colors */
+    --primary: #5e72e4;
+    --danger: #f5365c;
+    --warning: #fb6340;
+    --info: #11cdef;
+    --important: #fbbd4f;
+    
+    /* Styles */
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: var(--font-primary);
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: var(--transition);
+    margin: 0;
+    padding: 20px 15px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* --- 2. Layout & Header --- */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.controls, .filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+input, select, button {
+    font-family: var(--font-primary);
+    border: 1px solid var(--border-light);
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 15px;
+    background-color: var(--card-bg-light);
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+body.dark-mode input, body.dark-mode select, body.dark-mode button {
+    border-color: var(--border-dark);
+    background-color: var(--card-bg-dark);
+    color: var(--text-dark);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(94, 114, 228, 0.2);
+}
+
+#search-box { flex-grow: 1; }
+
+button { cursor: pointer; }
+
+#add-task-btn {
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    font-weight: 500;
+}
+#add-task-btn:hover { background-color: #435fe1; }
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding: 5px;
+    color: var(--text-muted-light);
+}
+body.dark-mode .icon-btn { color: var(--text-muted-dark); }
+
+/* --- 3. Task Card Styling --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.task-card {
+    background-color: var(--card-bg-light);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-left: 5px solid;
+    transition: var(--transition);
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.task-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.07);
+}
+
+body.dark-mode .task-card {
+    background-color: var(--card-bg-dark);
+}
+
+/* Priority Colors */
+.task-card.priority-Tinggi { border-color: var(--danger); }
+.task-card.priority-Sedang { border-color: var(--warning); }
+.task-card.priority-Rendah { border-color: var(--info); }
+.task-card.completed { opacity: 0.6; }
+.task-card.completed h3 { text-decoration: line-through; }
+
+.task-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.task-header h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-weight: 500;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+    transition: var(--transition);
+}
+.task-card:hover .task-actions { opacity: 1; }
+.task-actions .icon-btn { font-size: 16px; }
+
+.task-body p {
+    margin: 15px 0;
+    color: var(--text-muted-light);
+    font-size: 14px;
+}
+body.dark-mode .task-body p { color: var(--text-muted-dark); }
+
+.task-footer {
+    font-size: 12px;
+    color: #888;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-light);
+    padding-top: 10px;
+}
+body.dark-mode .task-footer { border-top-color: var(--border-dark); }
+
+/* --- 4. Modal Styling --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    backdrop-filter: blur(5px);
+}
+.modal-content {
+    background-color: var(--card-bg-light);
+    margin: 10% auto;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: fadeInUp 0.4s ease;
+}
+body.dark-mode .modal-content { background-color: var(--card-bg-dark); }
+
+.close-btn {
+    color: #aaa;
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#task-form .form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+}
+#task-form .form-group-inline {
+    display: flex;
+    gap: 15px;
+    justify-content: space-between;
+}
+#task-form .form-group-inline .form-group { flex: 1; }
+#task-form label {
+    margin-bottom: 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+#task-form textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+#form-submit-btn {
+    width: 100%;
+    padding: 15px;
+    font-weight: 600;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+}
+#form-submit-btn:hover { background-color: #435fe1; }
+
+/* --- 5. Responsiveness --- */
+@media (max-width: 600px) {
+    body { padding: 15px 10px; }
+    .controls, .filters { flex-direction: column; }
+    .header-top h1 { font-size: 24px; }
+    .task-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .task-actions { opacity: 1; } /* Always show actions on mobile */
+    .form-group-inline { flex-direction: column; }
+}
+
+/* --- 6. Styling untuk Fitur Baru --- */
+#delete-completed-btn {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+#delete-completed-btn:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Styling untuk Kartu Tugas yang Penting */
+.task-card.important {
+    box-shadow: 0 0 15px rgba(251, 189, 79, 0.7);
+    border-color: var(--important);
+}
+
+body.dark-mode .task-card.important {
+    box-shadow: 0 0 15px rgba(251, 189, 79, 0.5);
+}
+
+/* Styling untuk Ikon Bintang (Penting) */
+.important-btn .fa-star {
+    color: var(--text-muted-light);
+    transition: var(--transition);
+}
+
+body.dark-mode .important-btn .fa-star {
+    color: var(--text-muted-dark);
+}
+
+.important-btn.active .fa-star {
+    color: var(--important);
+    transform: scale(1.2);
+}
